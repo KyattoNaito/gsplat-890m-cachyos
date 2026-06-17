@@ -201,13 +201,13 @@ def get_extensions():
 
         # Compile with OpenMP
         extra_compile_args["cxx"] += ["-DAT_PARALLEL_OPENMP"]
-        extra_compile_args["cxx"] += ["-fopenmp"]
+        extra_compile_args["cxx"] += ["-fopenmp","-DGLOG_USE_GLOG_EXPORT"]
 
         hipcc_flags = [ "-D__HIP_PLATFORM_AMD__", "-DC10_CUDA_NO_CMAKE_CONFIGURE_FILE", "-DUSE_ROCM" , f"--offload-arch={gpu_arch}"]
         if WITH_SYMBOLS:
-            hipcc_flags += ["-g", "-ggdb" , "-O0"]
+            hipcc_flags += ["-g", "-ggdb" , "-O0", '-DGLOG_USE_GLOG_EXPORT']
         else:
-            hipcc_flags += ["-O3" ]
+            hipcc_flags += ["-O3", '-DGLOG_USE_GLOG_EXPORT']
         if LINE_INFO:
             hipcc_flags += ["-gline-tables-only"]
         if torch.version.hip:
