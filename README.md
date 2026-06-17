@@ -1,4 +1,17 @@
-# GSplat for ROCm
+# GSplat for ROCm 
+
+## Disclaimer
+this is only for 890m, which has a smaller wavefront. 
+
+Do NOT use on proper hardwares (^_^)/
+
+This is a one off fooling around, no maintenance expected. 
+
+BTW, do NOT use random stuff from internet without audit 
+
+
+
+## The original readme starts here.
 
 **GSplat** is an open-source library for GPU-accelerated rasterization of Gaussians with Python bindings. It is inspired by the SIGGRAPH paper [3D Gaussian Splatting for Real-Time Rendering of Radiance Fields](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/).
 
